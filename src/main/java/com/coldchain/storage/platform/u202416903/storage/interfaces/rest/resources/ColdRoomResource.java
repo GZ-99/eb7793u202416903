@@ -1,5 +1,6 @@
 package com.coldchain.storage.platform.u202416903.storage.interfaces.rest.resources;
 
+import com.coldchain.storage.platform.u202416903.storage.domain.model.valueobjects.RoomStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record ColdRoomResource(
@@ -16,6 +17,8 @@ public record ColdRoomResource(
         double amount,
 
         @Schema(description = "Unit", example = "KG")
-        String unit
+        String unit,
+
+        RoomStatus roomStatus
 ) {
 }

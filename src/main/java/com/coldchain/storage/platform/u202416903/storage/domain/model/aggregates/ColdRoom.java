@@ -2,6 +2,8 @@ package com.coldchain.storage.platform.u202416903.storage.domain.model.aggregate
 
 import com.coldchain.storage.platform.u202416903.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.coldchain.storage.platform.u202416903.shared.domain.model.valueobjects.StorageCapacity;
+import com.coldchain.storage.platform.u202416903.storage.domain.model.valueobjects.BookingStatus;
+import com.coldchain.storage.platform.u202416903.storage.domain.model.valueobjects.RoomStatus;
 
 public class ColdRoom extends AbstractDomainAggregateRoot<ColdRoom> {
     private Long id;
@@ -45,5 +47,13 @@ public class ColdRoom extends AbstractDomainAggregateRoot<ColdRoom> {
 
     public Long getActiveBookingId() {
         return activeBookingId;
+    }
+
+    public RoomStatus roomStatus(double amount) {
+        amount = availableCapacity.amount();
+
+        boolean rs = !(amount < 0);
+
+        return rs ? RoomStatus.AVAILABLE : RoomStatus.UNAVAILABLE;
     }
 }

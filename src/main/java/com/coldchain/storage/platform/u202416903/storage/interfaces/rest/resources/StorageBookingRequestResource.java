@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 public record StorageBookingRequestResource(
         @NotNull(message = "Room Identifier is required")
         Long roomId,
+
         @NotNull(message = "Customer Code is required")
         @NotBlank(message = "Customer Code is required")
         String customerCode,
@@ -17,6 +18,7 @@ public record StorageBookingRequestResource(
         @NotNull(message = "Unit is required")
         @NotBlank(message = "Unit is required")
         String unit,
+
         @NotNull(message = "Booking Status is required")
         @NotBlank(message = "Booking Status is required")
         String bookingStatus,

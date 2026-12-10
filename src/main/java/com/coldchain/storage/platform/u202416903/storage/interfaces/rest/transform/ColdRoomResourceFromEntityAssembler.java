@@ -6,6 +6,7 @@ import com.coldchain.storage.platform.u202416903.storage.interfaces.rest.resourc
 public class ColdRoomResourceFromEntityAssembler {
     public static ColdRoomResource toResourceFromEntity(ColdRoom entity) {
         return new ColdRoomResource(entity.getId(), entity.getRoomCode(), entity.getLocationCode(),
-                entity.getAvailableCapacity().amount(), entity.getAvailableCapacity().unit());
+                entity.getAvailableCapacity().amount(), entity.getAvailableCapacity().unit(),
+                entity.roomStatus(entity.getAvailableCapacity().amount()));
     }
 }

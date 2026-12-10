@@ -29,8 +29,8 @@ public class StorageBooking extends AbstractDomainAggregateRoot<StorageBooking> 
         this.roomId = roomId;
         this.customerCode = customerCode;
         this.requestedCapacity = requestedCapacity;
-        this.requestedAt = requestedAt;
         this.bookingStatus = bookingStatus;
+        this.requestedAt = requestedAt;
     }
 
     public Long getId() {
