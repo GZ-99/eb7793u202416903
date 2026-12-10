@@ -26,4 +26,24 @@ public class ColdRoom extends AbstractDomainAggregateRoot<ColdRoom> {
     public ColdRoom(String roomCode, String locationCode, StorageCapacity availableCapacity) {
         this(null, roomCode, locationCode, availableCapacity);
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getRoomCode() {
+        return roomCode;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public StorageCapacity getAvailableCapacity() {
+        return availableCapacity;
+    }
+
+    public Long getActiveBookingId() {
+        return activeBookingId;
+    }
 }
